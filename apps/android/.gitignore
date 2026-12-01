@@ -1,0 +1,9 @@
+.build/
+.tools/
+artifacts/*.apk
+artifacts/*.idsig
+local.properties
+
+.keys/
+
+.sdk-api34/

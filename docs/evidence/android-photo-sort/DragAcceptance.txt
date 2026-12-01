@@ -1,0 +1,39 @@
+PASS: valid tag draft autosaves through UI
+PASS: invalid tag draft blocks real long-press without queue or draft loss
+PASS: real pointer long-press starts private system drag session
+PASS: active drag rejects forged or missing localState (direct negative guard only)
+PASS: finished or canceled selection drag rejects its old localState
+PASS: real canceled drag outside targets creates no task
+PASS: real pointer long-press starts private system drag session
+PASS: active drag rejects forged or missing localState (direct negative guard only)
+PASS: finished or canceled selection drag rejects its old localState
+PASS: drag appends target while retaining original group a2866f94-b598-4df0-b581-9e67023df377
+PASS: drag preserves shared tags a2866f94-b598-4df0-b581-9e67023df377
+PASS: all real copies retain source bytes a2866f94-b598-4df0-b581-9e67023df377
+PASS: all real copies retain source bytes a2866f94-b598-4df0-b581-9e67023df377
+PASS: drag appends target while retaining original group 753e72cd-42d5-43e5-8298-4bbe051b3fd9
+PASS: drag preserves shared tags 753e72cd-42d5-43e5-8298-4bbe051b3fd9
+PASS: all real copies retain source bytes 753e72cd-42d5-43e5-8298-4bbe051b3fd9
+PASS: all real copies retain source bytes 753e72cd-42d5-43e5-8298-4bbe051b3fd9
+PASS: same two logical material IDs after real multi-drag
+PASS: real pointer long-press starts private system drag session
+PASS: active drag rejects forged or missing localState (direct negative guard only)
+PASS: finished or canceled selection drag rejects its old localState
+PASS: repeated actual drop reuses existing target URI
+PASS: drag appends target while retaining original group a2866f94-b598-4df0-b581-9e67023df377
+PASS: drag preserves shared tags a2866f94-b598-4df0-b581-9e67023df377
+PASS: all real copies retain source bytes a2866f94-b598-4df0-b581-9e67023df377
+PASS: all real copies retain source bytes a2866f94-b598-4df0-b581-9e67023df377
+PASS: drag appends target while retaining original group 753e72cd-42d5-43e5-8298-4bbe051b3fd9
+PASS: drag preserves shared tags 753e72cd-42d5-43e5-8298-4bbe051b3fd9
+PASS: all real copies retain source bytes 753e72cd-42d5-43e5-8298-4bbe051b3fd9
+PASS: all real copies retain source bytes 753e72cd-42d5-43e5-8298-4bbe051b3fd9
+PASS: direct negative guard rejects absent or forged localState (not external-app pointer proof)
+PASS: mixed valid/missing batch rejects
+PASS: failed batch leaves no partial queue rows
+PASS: existing pending task plus new batch member commit together without duplicate or nested rollback
+PASS: normal local JobService completes merged queue
+PASS: target deleted after selection fails without recreating it (direct state check)
+PASS: missing target leaves queue unchanged
+PASS 37 local drag assertions
+

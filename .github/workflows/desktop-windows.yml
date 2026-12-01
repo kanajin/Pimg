@@ -1,0 +1,42 @@
+name: Windows desktop package
+
+on:
+  workflow_dispatch:
+  push:
+    paths: ["apps/desktop/**", ".github/workflows/desktop-windows.yml"]
+  pull_request:
+    paths: ["apps/desktop/**", ".github/workflows/desktop-windows.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  desktop:
+    runs-on: windows-2022
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: pwsh
+        working-directory: apps/desktop
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: apps/desktop/package-lock.json
+      - name: Install pinned Rust toolchain on the ephemeral runner
+        run: |
+          rustup toolchain install 1.99.1 --profile minimal --component clippy,rustfmt --target x86_64-pc-windows-msvc
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          "RUSTUP_TOOLCHAIN=1.99.1" >> $env:GITHUB_ENV
+      - name: Check and build the Windows installer
+        run: ./build-windows.ps1
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: pimg-windows-x64-development
+          path: apps/desktop/src-tauri/target/x86_64-pc-windows-msvc/release/bundle/nsis/*
+          if-no-files-found: error
+          retention-days: 14

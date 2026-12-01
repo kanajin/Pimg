@@ -1,0 +1,38 @@
+PASS: schema4 to schema10 adds rename journal without changing existing membership or hash
+PASS: visible rename UI and JobScheduler move the real file and commit new name
+PASS: active group filter follows committed new name instead of showing empty old group
+PASS: 0.3 known failure reproduced: rolled-back membership retains a falsely finished receipt
+PASS: 0.3 known failure reproduced: finished receipt skips metadata recovery
+PASS: fixed removal keeps failed SQLite receipt recoverable instead of falsely finished
+PASS: fixed removal retries committed metadata while preserving surviving bytes
+PASS: multi-media group moves actual image and audio directories
+PASS: multiple assets rename one membership and retain other groups
+PASS: logical ID representative URI original bytes and tags remain unchanged
+PASS: other group real file is untouched
+PASS: source album original stays in place while its managed copy renames
+PASS: completed receipt replay is idempotent and per-file journal is retired
+PASS: existing destination group is rejected without merging
+PASS: case-normalized destination collision is rejected
+PASS: system album source cannot be renamed
+PASS: fixture creates existing empty destination directory
+PASS: even empty existing physical directory is refused and preserved
+PASS: cancel before movement unlocks normal local management
+PASS: external source edits stop before reserving or moving files
+PASS: matching restored content can resume safely after preflight conflict
+PASS: partial-move checkpoint retains old logical name until all files finish
+PASS: partially moved operation cannot be canceled by discarding journal
+PASS: external edit of an already moved file stops remaining movement
+PASS: reentry recognizes moved URI and finishes remaining files
+PASS: SQLite failure after file movement does not publish a false finished receipt
+PASS: retry commits metadata after a prior SQLite failure
+PASS: unfinished copy blocks rename enqueue
+PASS: unfinished remove blocks rename enqueue
+PASS: unfinished upload blocks rename enqueue
+PASS: unfinished download blocks rename enqueue
+PASS: pending rename freezes all local mutations and transfers
+PASS: direct copy remove upload download paths respect rename guard
+PASS: late worker cannot revive or relabel canceled rename
+PASS: new rename completes after safe cancellation without locking library
+PASS: 75-file group snapshot and movement cross bounded page boundary
+PASS 36 local group rename assertions
+

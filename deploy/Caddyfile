@@ -1,0 +1,14 @@
+{
+	admin off
+	auto_https off
+	default_sni {$PIMG_TLS_DEFAULT_SNI:localhost}
+	servers {
+		protocols h1 h2
+	}
+}
+
+{$PIMG_PUBLIC_ORIGINS} {
+	bind {$PIMG_PROXY_BIND}
+	tls {$PIMG_TLS_CERT} {$PIMG_TLS_KEY}
+	reverse_proxy {$PIMG_UPSTREAM}
+}

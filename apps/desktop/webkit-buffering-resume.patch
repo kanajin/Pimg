@@ -1,0 +1,25 @@
+Subject: [GStreamer] Resume a completed asynchronous buffering pause
+
+Local follow-up to the upstream 325485@main backport, for WebKitGTK 2.54.2.
+Two completion reports can arrive before an asynchronous pause settles.
+The second report overwrites m_wasBuffering, although BufferingPaused still
+records the pause that needs to be resumed. Preserve the existing completion
+edge and also recognize that explicit pause reason. The manual-pause,
+active-buffering and zero-rate guards remain unchanged.
+
+Evidence: docs/evidence/linux-seek-stall/patched-diagnostic-run1/
+This local change is not an upstream-reviewed fix. Native regression required.
+
+--- a/Source/WebCore/platform/graphics/gstreamer/MediaPlayerPrivateGStreamer.cpp
++++ b/Source/WebCore/platform/graphics/gstreamer/MediaPlayerPrivateGStreamer.cpp
+@@ -3055,7 +3055,9 @@
+                 m_areVolumeAndMuteInitialized = true;
+             }
+ 
+-            if ((m_wasBuffering && !m_isBuffering && !m_isPaused && m_playbackRatePausedState != PlaybackRatePausedState::ManuallyPaused && m_playbackRate)
++            // Completion reports can overwrite m_wasBuffering before the async pause settles.
++            // Retain the buffering pause reason until playback actually resumes.
++            if (((m_wasBuffering || m_playbackRatePausedState == PlaybackRatePausedState::BufferingPaused) && !m_isBuffering && !m_isPaused && m_playbackRatePausedState != PlaybackRatePausedState::ManuallyPaused && m_playbackRate)
+                 || m_playbackRatePausedState == PlaybackRatePausedState::ShouldMoveToPlaying) {
+                 m_playbackRatePausedState = PlaybackRatePausedState::Playing;
+                 GST_INFO_OBJECT(pipeline(), "[Buffering] Restarting playback (because of buffering or resuming from zero playback rate)");

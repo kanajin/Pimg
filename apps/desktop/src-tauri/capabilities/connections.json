@@ -1,0 +1,12 @@
+{
+  "identifier": "connections",
+  "description": "Only the bundled connection page can manage saved addresses and open a media window.",
+  "windows": ["connections"],
+  "local": true,
+  "permissions": [
+    "allow-list-connections",
+    "allow-save-connection",
+    "allow-remove-connection",
+    "allow-open-connection"
+  ]
+}

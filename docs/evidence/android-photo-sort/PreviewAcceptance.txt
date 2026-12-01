@@ -1,0 +1,87 @@
+PASS: 6000x4000 image decodes to bounded 2048x1365 preview
+PASS: image is actually attached to native ImageView
+PASS: decoded bitmap allocation stays within declared pixel cap
+PASS: UI discloses preview resolution limit
+PASS: rendered image preview contains synthetic colors on screen
+PASS: rotation recreates native viewer
+PASS: rotation releases prior displayed image
+PASS: closing activity ends player thread
+PASS: closing clears player, input task and surface references
+PASS: closing detaches displayed bitmap
+PASS: audio playback progress advances on platform MediaPlayer
+PASS: pause holds audio position
+PASS: seek locates paused audio without auto-start
+PASS: audio completion reaches ended state
+PASS: completed audio can replay from beginning
+PASS: closing activity ends player thread
+PASS: closing clears player, input task and surface references
+PASS: closing detaches displayed bitmap
+PASS: video decodes native 320x180 stream and advances
+PASS: video frame can be captured from real surface
+PASS: rendered video surface contains synthetic color frames
+PASS: background transition releases player and source URI
+PASS: returning from background restores position while staying paused
+PASS: background return displays a paused video frame
+PASS: video rotation recreates viewer
+PASS: rotation preserves paused playback position after lifecycle stop
+PASS: rotation restores a visible paused video frame
+PASS: video rotation releases prior native player
+PASS: video seek locates requested timestamp
+PASS: video completion reaches ended state
+PASS: closing activity ends player thread
+PASS: closing clears player, input task and surface references
+PASS: closing detaches displayed bitmap
+PASS: animated GIF uses platform animated drawable
+PASS: closing activity ends player thread
+PASS: closing clears player, input task and surface references
+PASS: closing detaches displayed bitmap
+PASS: unsupported bytes show enabled system-open fallback
+PASS: closing activity ends player thread
+PASS: closing clears player, input task and surface references
+PASS: closing detaches displayed bitmap
+PASS: missing source fails without crashing
+PASS: closing activity ends player thread
+PASS: closing clears player, input task and surface references
+PASS: closing detaches displayed bitmap
+PASS: rapid switching ignores stale image and audio results
+PASS: closing activity ends player thread
+PASS: closing clears player, input task and surface references
+PASS: closing detaches displayed bitmap
+PASS: stale audio-focus loss cannot stop the newly selected video
+PASS: released Surface fails visibly, releases player and retains only a valid replacement
+PASS: new video playback works after released Surface failure
+PASS: closing activity ends player thread
+PASS: closing clears player, input task and surface references
+PASS: closing detaches displayed bitmap
+PASS: closing activity ends player thread
+PASS: closing clears player, input task and surface references
+PASS: closing detaches displayed bitmap
+PASS: closing activity ends player thread
+PASS: closing clears player, input task and surface references
+PASS: closing detaches displayed bitmap
+PASS: closing activity ends player thread
+PASS: closing clears player, input task and surface references
+PASS: closing detaches displayed bitmap
+PASS: closing activity ends player thread
+PASS: closing clears player, input task and surface references
+PASS: closing detaches displayed bitmap
+PASS: closing activity ends player thread
+PASS: closing clears player, input task and surface references
+PASS: closing detaches displayed bitmap
+PASS: closing activity ends player thread
+PASS: closing clears player, input task and surface references
+PASS: closing detaches displayed bitmap
+PASS: closing activity ends player thread
+PASS: closing clears player, input task and surface references
+PASS: closing detaches displayed bitmap
+PASS: closing activity ends player thread
+PASS: closing clears player, input task and surface references
+PASS: closing detaches displayed bitmap
+PASS: eight open-close cycles do not grow file descriptors (114 -> 108)
+PASS: image/audio/video original SHA-256 remains unchanged
+PASS: viewer skips missing primary and first copy to open a readable group copy
+PASS: closing activity ends player thread
+PASS: closing clears player, input task and surface references
+PASS: closing detaches displayed bitmap
+PASS 85 native preview assertions
+

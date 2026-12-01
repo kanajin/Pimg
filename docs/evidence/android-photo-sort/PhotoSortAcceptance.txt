@@ -1,0 +1,15 @@
+PASS: launcher opens a full-width photo stage 720x1344 on 720x1600
+PASS: horizontal gestures move forward and back
+PASS: tap expands the stage to 720x1600
+PASS: rotation keeps the distraction-free photo in landscape
+PASS: canceling an upward swipe returns to the same photo
+PASS: group copy committed for the photo that was on screen
+PASS: one-tap filing keeps original group and tags and advances to the next photo
+PASS: group copy committed for the photo that was on screen
+PASS: filed group is marked and cannot be submitted twice
+PASS: failed copy explains the reason and stays on the same photo
+PASS: viewer opens details for the displayed photo in the library
+PASS: filtered library spans two grid pages
+PASS: single tap opens the filtered item and viewer navigation crosses the grid page boundary both ways
+PASS 13 photo organizer assertions
+

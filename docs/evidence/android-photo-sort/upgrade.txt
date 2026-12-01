@@ -1,0 +1,22 @@
+Success
+Performing Streamed Install
+Success
+Starting: Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=dev.pimg.android/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: dev.pimg.android/.MainActivity
+TotalTime: 161
+WaitTime: 165
+Complete
+0.12 fixture contains tag coast and group Travel
+Performing Streamed Install
+Success
+Starting: Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=dev.pimg.android/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: dev.pimg.android/.MainActivity
+TotalTime: 188
+WaitTime: 194
+Complete
+0.13 upgrade retained the photo, its group and tag, and opened the viewer
+Saved gallery, organizer and immersive screenshots

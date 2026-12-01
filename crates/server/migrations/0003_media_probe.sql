@@ -1,0 +1,6 @@
+ALTER TABLE assets ADD COLUMN media_format TEXT;
+ALTER TABLE assets ADD COLUMN width INTEGER;
+ALTER TABLE assets ADD COLUMN height INTEGER;
+ALTER TABLE assets ADD COLUMN duration REAL;
+ALTER TABLE assets ADD COLUMN probe_status TEXT NOT NULL DEFAULT 'pending';
+ALTER TABLE assets ADD COLUMN media_error TEXT;

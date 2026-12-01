@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pimg · 连接素材库</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <span class="brand">Pimg</span><span>你的素材，集中一处</span>
+    </header>
+    <main>
+      <aside aria-label="已保存的连接">
+        <div class="section-title">
+          <h1>素材库连接</h1>
+          <button id="add" type="button">添加</button>
+        </div>
+        <div id="connections"></div>
+        <p id="empty">
+          还没有保存的地址。添加 NAS 地址后，就能打开你的素材库。
+        </p>
+        <p class="side-note">
+          同一素材库的局域网和 Tailscale 地址可以分别保存，按当前网络选择。
+        </p>
+      </aside>
+      <section aria-labelledby="form-title">
+        <h2 id="form-title">添加连接</h2>
+        <p class="intro">
+          填写 Pimg 服务的访问地址。访问密钥会在打开素材库后输入。
+        </p>
+        <form id="editor">
+          <label for="name">连接名称</label>
+          <input
+            id="name"
+            name="name"
+            maxlength="60"
+            placeholder="例如：家中局域网"
+            autocomplete="off"
+            required
+          />
+          <label for="address">服务地址</label>
+          <input
+            id="address"
+            name="address"
+            type="url"
+            maxlength="2048"
+            placeholder="https://nas.example:8443"
+            autocomplete="off"
+            spellcheck="false"
+            aria-describedby="address-hint"
+            required
+          />
+          <p id="address-hint" class="hint">
+            远程访问使用 HTTPS，证书需受系统信任。本机测试可用
+            http://127.0.0.1:4317。
+          </p>
+          <div class="actions">
+            <button class="primary" type="submit">保存连接</button
+            ><button id="open" type="button" hidden>打开素材库</button
+            ><button id="cancel" type="button" hidden>放弃未保存修改</button>
+          </div>
+        </form>
+        <p id="status" role="status" aria-live="polite"></p>
+        <p id="error" role="alert" hidden></p>
+        <button id="remove" class="remove" type="button" hidden>
+          移除这个连接
+        </button>
+        <p class="hint">
+          移除连接只删除本机保存的地址，不会删除 NAS
+          上的素材，也不会退出已打开的素材库。
+        </p>
+      </section>
+    </main>
+    <dialog id="remove-dialog" aria-labelledby="remove-title">
+      <h2 id="remove-title">移除连接？</h2>
+      <p>只删除此设备保存的地址，NAS 上的素材不受影响。</p>
+      <form method="dialog">
+        <button value="cancel">保留</button
+        ><button value="remove">移除连接</button>
+      </form>
+    </dialog>
+  </body>
+</html>

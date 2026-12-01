@@ -1,0 +1,2 @@
+API 34 / Physical size: 720x1600 / Physical density: 320
+Installed APK SHA-256 55b6424f8ea1dbdde1c2b193f43b7aa0ef5820f4ef58c28ef2103fc85c4ac613

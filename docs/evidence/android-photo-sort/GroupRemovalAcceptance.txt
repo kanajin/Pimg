@@ -1,0 +1,37 @@
+PASS: remove A deletes only owned A and retains matching B bytes
+PASS: membership and representative URI switch to surviving B
+PASS: shared tags and logical ID survive removal
+PASS: repeated completed removal is idempotent
+PASS: last managed group first retains SHA verified ungrouped file
+PASS: ungrouped storage is not a named group and becomes representative
+PASS: rescan retains one logical ID for ungrouped file
+PASS: adding a group after removal still creates a real copy
+PASS: external target edits block deletion and retain both files
+PASS: late worker result cannot reopen or relabel a canceled removal
+PASS: unprepared conflict can be canceled without changing membership
+PASS: external surviving-copy edits block deletion
+PASS: restored matching versions allow explicit retry
+PASS: durable delete intent cannot be canceled into an inconsistent state
+PASS: resume after delete-before-SQLite commit switches representative safely
+PASS: replayed crash-recovery receipt never deletes survivor
+PASS: external edit after durable intent remains a recoverable conflict
+PASS: prepared intent resumes only after target hash matches again
+PASS: missing target before intent does not falsely report removal
+PASS: interrupted worker stops before deleting and retains task
+PASS: interrupted last-group removal resumes to verified ungrouped file
+PASS: unfinished upload blocks local removal before intent
+PASS: unfinished download blocks removal even before local hash match is known
+PASS: pending removal blocks competing copy upload and download enqueue
+PASS: direct copy path also respects persistent removal guard
+PASS: direct upload and download stop before network on pending removal
+PASS: original system album membership is read-only and bytes remain unchanged
+PASS: last managed copy removal preserves protected source album and ungrouped safety file
+PASS: platform owner and original path checks reject a falsely marked source
+PASS: schema3 migration preserves source read-only and identifies legacy candidates
+PASS: MediaStore conditional delete rejects a stale generation and preserves file
+PASS: management UI displays actual local memberships
+PASS: UI requires explicit owned-copy removal confirmation
+PASS: shipping UI and JobScheduler complete real group removal
+PASS: protected source UI labels membership read-only and never enqueues deletion
+PASS 35 local group removal assertions
+

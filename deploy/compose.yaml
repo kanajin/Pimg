@@ -1,0 +1,83 @@
+services:
+  pimg:
+    image: ${PIMG_IMAGE:-pimg-server:0.1.0-x86_64}
+    user: "${PIMG_UID:?Set PIMG_UID}:${PIMG_GID:?Set PIMG_GID}"
+    environment:
+      PIMG_BIND: 0.0.0.0
+      PIMG_LIBRARY: /library
+      PIMG_PUBLIC_ORIGINS: ${PIMG_PUBLIC_ORIGINS:?Set HTTPS origins matching PIMG_HTTPS_PORT}
+      PIMG_MANAGE_ACCESS_KEY: "1"
+      PIMG_ACCESS_KEY_FILE: /run/secrets/pimg-access.key
+      PIMG_CACHE_MIB: ${PIMG_CACHE_MIB:-2048}
+    volumes:
+      - type: bind
+        source: ${PIMG_LIBRARY_PATH:?Set a dedicated library path}
+        target: /library
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ./secrets
+        target: /run/secrets
+        bind:
+          create_host_path: false
+    networks: [private]
+    read_only: true
+    tmpfs: ["/tmp:size=268435456,mode=1777"]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    ulimits:
+      nproc: {soft: 256, hard: 256}
+    mem_limit: 1g
+    cpuset: ${PIMG_CPUSET:-0}
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    restart: unless-stopped
+    stop_grace_period: 45s
+  proxy:
+    image: ${PIMG_PROXY_IMAGE:-pimg-proxy:0.1.0-x86_64}
+    user: "${PIMG_UID:?Set PIMG_UID}:${PIMG_GID:?Set PIMG_GID}"
+    environment:
+      PIMG_PUBLIC_ORIGINS: ${PIMG_PUBLIC_ORIGINS:?Set HTTPS origins matching PIMG_HTTPS_PORT}
+      PIMG_TLS_DEFAULT_SNI: ${PIMG_TLS_DEFAULT_SNI:-localhost}
+      PIMG_TLS_CERT: /etc/pimg/tls/server.crt
+      PIMG_TLS_KEY: /etc/pimg/tls/server.key
+      PIMG_UPSTREAM: pimg:4317
+      PIMG_PROXY_BIND: 0.0.0.0
+    ports:
+      - "${PIMG_LISTEN_IP:-127.0.0.1}:${PIMG_HTTPS_PORT:-8443}:${PIMG_HTTPS_PORT:-8443}"
+    volumes:
+      - type: bind
+        source: ./Caddyfile
+        target: /etc/caddy/Caddyfile
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ./tls
+        target: /etc/pimg/tls
+        read_only: true
+        bind:
+          create_host_path: false
+    networks: [private, edge]
+    depends_on: [pimg]
+    read_only: true
+    tmpfs: ["/tmp:size=67108864,mode=1777"]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    ulimits:
+      nproc: {soft: 256, hard: 256}
+    mem_limit: 128m
+    cpuset: ${PIMG_CPUSET:-0}
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    restart: unless-stopped
+networks:
+  private:
+    internal: true
+  edge: {}
